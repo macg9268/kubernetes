@@ -1,51 +1,54 @@
-# Kubernetes Python API Demo with Dynatrace Monitoring
+## Kubernetes Python API Demo with Dynatrace Monitoring
 
-## Overview
+Overview
 
-This repository demonstrates how to deploy and test a Python-based API within a Kubernetes environment, along with integrating application and infrastructure monitoring using Dynatrace.
+This repository demonstrates how to deploy and test a Python-based API within a Kubernetes environment while integrating application and infrastructure monitoring using Dynatrace.
 
 The project is designed as a simple, reproducible example to help you:
 
-* Deploy a containerized Python API to Kubernetes
-* Expose and test API endpoints
-* Enable observability with Dynatrace for performance monitoring, tracing, and metrics
-
-## Architecture
+Deploy a containerized Python API to Kubernetes
+Expose and test API endpoints
+Enable observability with Dynatrace for performance monitoring, tracing, and metrics
+Architecture
 
 The setup consists of the following components:
 
-* **Python API**: A lightweight REST API (e.g., Flask or FastAPI)
-* **Docker**: Containerizes the application
-* **Kubernetes**: Orchestrates deployment, scaling, and networking
-* **Dynatrace**: Provides monitoring, distributed tracing, and performance insights
-
----
-
-## Prerequisites
+Python API: A lightweight REST API (e.g., Flask or FastAPI)
+Docker: Containerizes the application
+Kubernetes: Orchestrates deployment, scaling, and networking
+Dynatrace: Provides monitoring, distributed tracing, and performance insights
+Prerequisites
 
 Before getting started, ensure you have:
 
-* A running Kubernetes cluster (e.g., Minikube, EKS, GKE, AKS)
-* `kubectl` configured to access your cluster
-* Docker installed and running
-* A Dynatrace environment with API token and tenant URL
-* Basic knowledge of Kubernetes resources (Pods, Deployments, Services)
+A running Kubernetes cluster (e.g., Minikube, EKS, GKE, or AKS)
+kubectl configured to access your cluster
+Docker installed and running
+A Dynatrace environment with an API token and tenant URL
+Basic knowledge of Kubernetes resources (Pods, Deployments, and Services)
 
-Once deployed, Dynatrace provides:
+## Deployment
 
-* **Request tracing** across services
-* **CPU/memory metrics** for pods and nodes
-* **Service flow visualization**
-* **Error rate and response time analysis**
+Follow these instructions:
 
-You can explore:
+In the Dynatrace web UI, go to Deploy Dynatrace → Start Installation, then select Kubernetes
+Create tokens and assign a namespace
+Modify dynakube.yaml with your configuration
+Create a Dynatrace cluster:
+kind create cluster --name dt-cluster
+Create the namespace:
+kubectl create namespace dynatrace
+Create a label (recommended):
+kubectl label namespace default dynatrace.com/monitoring=true
+Create a Kubernetes secret using the tokens you previously created:
 
-* Service performance dashboards
-* Distributed traces for API calls
-* Kubernetes workload health
+kubectl -n dynatrace create secret generic dynakube \
+  --from-literal="apiToken=<YOUR_API_TOKEN>" \
+  --from-literal="dataIngestToken=<YOUR_DATA_INGEST_TOKEN>"
 
-## License
+Install Dynatrace Operator:
+kubectl apply -f https://github.com/Dynatrace/dynatrace-operator/releases/latest/download/kubernetes.yaml
+
+
+License
 This project is licensed under the MIT License.
-
-## Contributing
-Contributions are welcome! Please open an issue or submit a pull request with improvements or fixes.
