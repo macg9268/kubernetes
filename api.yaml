@@ -19,8 +19,8 @@ spec:
     spec:
       containers:
       - name: api-python
-        image: sre_api_python-api_python:latest
-        imagePullPolicy: Never
+        image: mcapg86/api-python:latest
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8000
 

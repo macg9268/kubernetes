@@ -7,4 +7,10 @@ spec:
   apiUrl: https://YOUR_ENV.live.dynatrace.com/api
 
   oneAgent:
-    cloudNativeFullStack: {}
+    applicationMonitoring: {}
+
+  activeGate:
+    capabilities:
+      - routing
+      - kubernetes-monitoring
+      - dynatrace-api
